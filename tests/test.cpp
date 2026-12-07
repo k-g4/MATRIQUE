@@ -1,15 +1,15 @@
 #include <matrique/matrique.hpp>
 
-#include <iostream>
+#include <gtest/gtest.h>
 
-int main()
+TEST(CoreTest, VersionString)
+{
+    EXPECT_STREQ(matrique::version_string, "0.1.0");
+}
+
+TEST(CoreTest, Float32Type)
 {
     matrique::float32 value = 1.5f;
 
-    std::cout << "MATRIQUE "
-              << matrique::version_string << '\n';
-
-    std::cout << "Value: " << value << '\n';
-
-    return 0;
+    EXPECT_FLOAT_EQ(value, 1.5f);
 }
