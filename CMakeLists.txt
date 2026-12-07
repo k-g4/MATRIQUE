@@ -27,6 +27,18 @@ target_include_directories(matrique
 include(CTest)
 
 if(BUILD_TESTING)
+    include(FetchContent)
+
+    FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.zip
+    )
+
+    # GoogleTestのビルド設定
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
+    FetchContent_MakeAvailable(googletest)
+
     add_executable(matrique_test
         tests/test.cpp
     )
@@ -34,10 +46,10 @@ if(BUILD_TESTING)
     target_link_libraries(matrique_test
         PRIVATE
             MATRIQUE::matrique
+            GTest::gtest_main
     )
 
-    add_test(
-        NAME matrique_test
-        COMMAND matrique_test
-    )
+    include(GoogleTest)
+
+    gtest_discover_tests(matrique_test)
 endif()
